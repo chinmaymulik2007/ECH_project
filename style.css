@@ -6,17 +6,18 @@ background-color: #333;
 overflow-y: auto;  /* Vertical scroll only */
 display: flex;
 flex-direction: column;
-width: 200px;      /* Fixed width */
-height: 150px;     /* Fixed height for scroll */
+width: 150px;      /* Fixed width */
+height: 100px;     /* Fixed height for scroll */
 padding: 1px;
 border: 1px solid #ccc;
 }
 .vertical-scroll img {
-width: 200%;       /* Full width of container */
-height: 100vh;     /* Fixed height per image */
+width: 150%;       /* Full width of container */
+height: 50vh;     /* Fixed height per image */
 margin-bottom: 10px;
 object-fit: cover; /* Maintain aspect ratio */
 }
+
 
 
 .banner{
