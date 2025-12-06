@@ -75,4 +75,47 @@
     </div>
     <div class="verticle-scroll" style=".vertical-scroll img" ><img src="background_2.jpg" alt="First image" width="1500" height="700"></div>
     
+
+    <!-- Input Box - LEFT SIDE -->
+    <div class="input-box">
+        <h3>📥 INPUT</h3>
+        <label for="inputImage" class="file-label">Select Image</label>
+        <input type="file" id="inputImage" accept="image/*">
+        <div id="inputPreview" class="image-preview no-image">
+            No image selected
+        </div>
+    </div>
+
+    <!-- Output Box - RIGHT SIDE -->
+    <div class="output-box">
+        <h3>📤 OUTPUT</h3>
+        <div id="outputPreview" class="image-preview no-image">
+            Output appears here
+        </div>
+    </div>
+
+    <script>
+        const inputImage = document.getElementById('inputImage');
+        const inputPreview = document.getElementById('inputPreview');
+        const outputPreview = document.getElementById('outputPreview');
+
+        inputImage.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Show in input box (LEFT)
+                    inputPreview.innerHTML = `<img src="${e.target.result}" alt="Input">`;
+                    inputPreview.classList.remove('no-image');
+                    
+                    // Show in output box (RIGHT)
+                    outputPreview.innerHTML = `<img src="${e.target.result}" alt="Output">`;
+                    outputPreview.classList.remove('no-image');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+    
 </body>
